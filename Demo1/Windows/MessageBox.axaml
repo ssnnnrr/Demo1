@@ -1,0 +1,11 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Demo1.Windows.MessageBox"
+        Title="Информация"
+        Width="400" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="15">
+        <TextBlock Name="MessageText" TextWrapping="Wrap" MinHeight="40"/>
+        <Button Name="OkButton" Content="OK" HorizontalAlignment="Center" Click="OkButton_Click" IsDefault="True"/>
+    </StackPanel>
+</Window>

@@ -1,0 +1,12 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:pages="using:Demo1.Pages" 
+        x:Class="Demo1.MainWindow"
+        Icon="/Assets/icon.ico"
+        Title="Производственная компания «Мозаика»"
+        Width="1000" Height="650"
+        WindowStartupLocation="CenterScreen">
+   
+    <pages:ProductsPage/>
+    
+</Window>

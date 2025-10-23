@@ -1,0 +1,21 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Demo1.Windows.ProductMaterialsWindow"
+        Title="Состав продукции"
+        Width="500" Height="400"
+        WindowStartupLocation="CenterOwner" CanResize="False">
+    
+    <Grid RowDefinitions="Auto, *, Auto" Margin="15">
+        <TextBlock Name="WindowTitle" Grid.Row="0" Text="Состав для: " FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+        
+        <DataGrid Name="MaterialsDataGrid" Grid.Row="1"
+                  IsReadOnly="True" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Наименование материала" Binding="{Binding Material.Name}" Width="*"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity, StringFormat='\{0\} ед.'}" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2" Content="Назад" Click="BackButton_Click" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+    </Grid>
+</Window>

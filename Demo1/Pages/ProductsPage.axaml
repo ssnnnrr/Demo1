@@ -1,0 +1,47 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Demo1.Pages.ProductsPage"
+             Background="{StaticResource MainBackgroundColor}">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Margin="15">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="20" Margin="0,0,0,15">
+            <Image Source="/Assets/logo.png" Width="60" Height="60"/>
+            <TextBlock Text="Список продукции компании «Мозаика»" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <ListBox Name="ProductsListBox" Grid.Row="2"
+                 SelectionMode="Single"
+                 SelectionChanged="ProductsListBox_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="15" Margin="0,5">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <StackPanel Grid.Column="0" Spacing="5">
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <TextBlock Text="{Binding ProductTypeName}" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text="|"/>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding ArticleNumber, StringFormat='Артикул: \{0\}'}" Opacity="0.7"/>
+                                <TextBlock Text="{Binding MinPriceForAgent, StringFormat='Минимальная стоимость для партнера: \{0:F2\} (р)'}" Opacity="0.7"/>
+                                <TextBlock Text="{Binding RollWidth, StringFormat='Ширина: \{0:F2\} (м)'}" Opacity="0.7"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="1" Text="{Binding Cost, StringFormat='Стоимость: \{0:F2\} (р)'}"
+                                       FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" Margin="0,15,0,0">
+            <Button Name="AddButton" Content="Добавить" Click="AddButton_Click" Background="{StaticResource AccentColor}" Foreground="White"/>
+            <Button Name="EditButton" Content="Редактировать" Click="EditButton_Click" IsEnabled="False"/>
+            <Button Name="DeleteButton" Content="Удалить" Click="DeleteButton_Click" IsEnabled="False"/>
+            <Button Name="OpenCalculatorButton" Content="Калькулятор материалов"  Background="{StaticResource AccentColor}" Foreground="White"
+                    Click="OpenCalculatorButton_Click" HorizontalAlignment="Right" Margin="20,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
